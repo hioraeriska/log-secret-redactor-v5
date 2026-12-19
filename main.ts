@@ -34,7 +34,11 @@ const LETTER = new Uint8Array(256);
 for (let c = 48; c <= 57; c++) { LOCAL[c] = 1; DOMAIN[c] = 1; }
 for (let c = 65; c <= 90; c++) { LOCAL[c] = 1; DOMAIN[c] = 1; LETTER[c] = 1; }
 for (let c = 97; c <= 122; c++) { LOCAL[c] = 1; DOMAIN[c] = 1; LETTER[c] = 1; }
-for (const c of [46, 95, 37, 43, 45]) LOCAL[c] = 1; // . _ % + -
+LOCAL[46] = 1; // .
+LOCAL[95] = 1; // _
+LOCAL[37] = 1; // %
+LOCAL[43] = 1; // +
+LOCAL[45] = 1; // -
 DOMAIN[46] = 1; // .
 DOMAIN[45] = 1; // -
 
@@ -56,7 +60,8 @@ DOMAIN[45] = 1; // -
     for (let p = j - 1; p > at + 1; p--) {
       if (s.charCodeAt(p) === 46 && LETTER[s.charCodeAt(p + 1)] && LETTER[s.charCodeAt(p + 2)]) {
         end = p + 3;
-        while (end < n && LETTER[s.charCodeAt(end)]) end++;
+        // Letters are a subset of DOMAIN, so the letter run cannot pass j.
+        while (end < j && LETTER[s.charCodeAt(end)]) end++;
         break;
       }
     }
